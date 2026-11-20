@@ -2,8 +2,8 @@
    CIS 4720  Normalization Lab
    Starter file: normalization_lab_starter.sql
 
-   Name: ______________________________
-   Date: ______________________________
+   Name: __Kimberly De La Mora____________________________
+   Date: _____11/19/2026_______________________
 
    Work in this file and keep its name. It lives in your OneDrive
    folder CIS4720_Normalization, and it is the one file you publish
@@ -18,8 +18,7 @@
                        table break? Why? Name the columns involved.
      Step 2  DESIGN    List your new tables. Mark the primary key (PK)
                        and every foreign key (FK).
-     Step 3  CREATE    Write a CREATE TABLE statement for each table,
-                       with PRIMARY KEY and FOREIGN KEY constraints.
+     Step 3  CREATE    WriteCREATE DATABASE IF NOT EXISTS misc_db;USE misc_db;Create table Pet_Table (
                        Create parent tables before child tables.
      Step 4  INSERT    Insert at least TWO rows into EVERY table.
                        Insert parent rows before child rows.
@@ -64,13 +63,37 @@ USE misc_db;
 
 /* Step 3  CREATE */
 
+CREATE table Owner_Table (
+   owner_id INT primary key,
+   owner_name VARCHAR(50),
+   owner_city VARCHAR(50),
+   owner_pet VARCHAR(50)
+);
+Create table Pet_Table (
+   owner_id INT,
+   pet_name VARCHAR(50),
+   PRIMARY KEY (owner_id, pet_name),
+   FOREIGN KEY (owner_id) REFERENCES Owner_table(owner_id)
+
+);
 
 /* Step 4  INSERT */
 
 
+
+INSERT INTO Owner_table (owner_id, owner_city, owner_name) VALUES
+(1, 'Maria Lopez', 'Turlock'),
+(2, 'James Chen', 'Modesto');
+INSERT INTO Pet_table (owner_id, pet_name) VALUES
+(1, 'Bella'),
+(1, 'Max'),
+(2, 'Luna');
+
 /* Step 5  JOIN */
 
-
+SELECT owner_table.owner_id, owner_table.owner_city, owner_table.owner_name, pet_table.pet_name
+FROM owner_table
+ JOIN pet_table on owner_table.owner_id = pet_table.owner_id
 
 /* ================================================================
    PROBLEM 2  Apartment buildings and units             (2 points)
@@ -106,13 +129,33 @@ USE misc_db;
 */
 
 /* Step 3  CREATE */
-
+CREATE table building (
+   building_id VARCHAR (5) Primary Key,
+   building_name VARCHAR(50),
+   building_adress VARCHAR(100)
+);
+Create table apartment_unit (
+   building_id VARCHAR (5),
+   unit_number INT,
+   bedrooms INT,
+   monthly_rent DECIMAL(10,2),
+   PRIMARY KEY (Building_id, unit_number),
+   Foreign Key (building_id) References Building(Building_id)
+);
 
 /* Step 4  INSERT */
+INSERT INTO building (building_id, building_name, building_adress) VALUES
+('B1','Oak Terrance', '100 OAK STREET'),
+('B2', 'Oak Terrance', '100 OAK STREET');
 
+INSERT INTO apartment_unit (building_id, unit_number, bedrooms, monthly_rent) VALUES
+('B1', 101, 1, 1250.00),
+('B2', 102, 2, 1600.00);
 
 /* Step 5  JOIN */
-
+SELECT building.building_id, building.building_name, building.building_adress, apartment_unit.unit_number, apartment_unit.bedrooms, apartment_unit.monthly_rent
+FROM building
+JOIN apartment_unit on building.building_id = apartment_unit.building_id;
 
 
 /* ================================================================
@@ -147,14 +190,34 @@ USE misc_db;
 */
 
 /* Step 3  CREATE */
+CREATE TABLE department (
+   dept_id INT PRIMARY KEY,
+   dept_name VARCHAR(50),
+   dept_phone VARCHAR(15)
 
+);CREATE TABLE EMPLOYEE (
+   emp_id INT PRIMARY KEY,
+   emp_name VARCHAR(50),
+   hire_year INT,
+   dept_id INT,
+   FOREIGN KEY (dept_id)  references department(dept_id)
+);
 
 /* Step 4  INSERT */
+Insert into department (dept_id, dept_name, dept_phone) VALUES
+(10, 'ACCOUNTING', '209.555.0300'),
+(20,'Marketing', '209.555.0400');
 
+
+INSERT INTO EMPLOYEE (emp_id, emp_name, hire_year, dept_id) VALUES
+(01,'Linda Park', 2019, 10),
+(02, 'Raj Mehta', 2021, 20);
 
 /* Step 5  JOIN */
 
-
+SELECT employee.emp_id, employee.emp_name, employee.hire_year, department.dept_id, department.dept_name, department.dept_phone
+FROM employee
+JOIN department on department.dept_id = employee.dept_id;
 
 /* ================================================================
    PROBLEM 4  Students and courses                     (2.5 points)
@@ -197,10 +260,48 @@ USE misc_db;
 
 /* Step 3  CREATE */
 
+CREATE TABLE COURSE (
+   COURSE_ID VARCHAR(8) PRIMARY KEY,
+   COURSE_NAME VARCHAR(50),
+   COURSE_DESCRIPTION (100),
+   UNITS INT,
+);
 
+CREATE TABLE COURSE (
+   COURSE_ID VARCHAR(8) PRIMARY KEY,
+   COURSE_NAME VARCHAR(50),
+   COURSE_DESCRIPTION VARCHAR(100),
+   UNITS INT
+);
+
+CREATE TABLE ENROLLEMENT(
+   student_id VARCHAR(5),
+   course_id VARCHAR(8),
+   grade INT,
+   Primary Key (student_id, course_id),
+   Foreign key (student_id) REFERENCES student(student_id),
+   Foreign Key (course_id) REFERENCES course(course_id)
+);
 /* Step 4  INSERT
    Enroll at least one student in two courses, and put at least two
    students in the same course, so the many to many relationship shows. */
+INSERT INTO STUDENT (student_id, student_name, student_major) VALUES
+('S100', 'Ana Torres', 'CIS'),
+('S200', 'Ben Shah', 'Business');
 
+
+INSERT INTO COURSE (COURSE_ID, course_name, course_description, units) VALUES
+('CIS4720', 'DATABASE MGT', 'Relational design and SQL', 3),
+('CIS200', 'INTRO TO PYTHON', 'Programming fundamentals in Python',3); ALTER
+
+
+INSERT INTO ENROLLEMENT (student_id, course_id, grade) values
+('S100', 'CIS4720', 100),
+('S100', 'CIS200', 80),
+('S200', 'CIS4720', 80);
 
 /* Step 5  JOIN  (three tables: student, enrollment, course) */
+SELECT STUDENT.STUDENT_ID, STUDENT.STUDENT_NAME, STUDENT.STUDENT_MAJOR, COURSE.COURSE_ID, COURSE.COURSE_DESCRIPTION, COURSE.UNITS, ENROLLEMENT.GRADE
+FROM STUDENT 
+JOIN ENROLLEMENT on STUDENT.STUDENT_ID = ENROLLEMENT.STUDENT_ID
+JOIN COURSE ON ENROLlEMENT.COURSE_ID =course.COURSE_ID;
