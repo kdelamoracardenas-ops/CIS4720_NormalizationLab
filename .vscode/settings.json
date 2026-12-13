@@ -10,9 +10,9 @@
             "server": "localhost",
             "port": 3306,
             "driver": "MySQL",
-            "name": "NormalizationLab",
-            "username": "root",
-            "database": "information_schema"
+            "name": "CIS4720_NormalizationLabb",
+            "database": "information_schema",
+            "username": "root"
         }
     ]
 }

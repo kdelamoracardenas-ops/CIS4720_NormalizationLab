@@ -130,12 +130,12 @@ FROM owner_table
 
 /* Step 3  CREATE */
 CREATE table building (
-   building_id VARCHAR (5) Primary Key,
+   building_id VARCHAR(5) Primary Key,
    building_name VARCHAR(50),
    building_adress VARCHAR(100)
 );
 Create table apartment_unit (
-   building_id VARCHAR (5),
+   building_id VARCHAR(5),
    unit_number INT,
    bedrooms INT,
    monthly_rent DECIMAL(10,2),
@@ -194,8 +194,9 @@ CREATE TABLE department (
    dept_id INT PRIMARY KEY,
    dept_name VARCHAR(50),
    dept_phone VARCHAR(15)
+);
 
-);CREATE TABLE EMPLOYEE (
+CREATE TABLE EMPLOYEE (
    emp_id INT PRIMARY KEY,
    emp_name VARCHAR(50),
    hire_year INT,
@@ -260,11 +261,10 @@ JOIN department on department.dept_id = employee.dept_id;
 
 /* Step 3  CREATE */
 
-CREATE TABLE COURSE (
-   COURSE_ID VARCHAR(8) PRIMARY KEY,
-   COURSE_NAME VARCHAR(50),
-   COURSE_DESCRIPTION (100),
-   UNITS INT,
+CREATE TABLE student (
+   student_id VARCHAR(5) PRIMARY KEY,
+   student_NAME VARCHAR(50),
+   student_major VARCHAR(50)
 );
 
 CREATE TABLE COURSE (
@@ -277,7 +277,7 @@ CREATE TABLE COURSE (
 CREATE TABLE ENROLLEMENT(
    student_id VARCHAR(5),
    course_id VARCHAR(8),
-   grade INT,
+   grade VARCHAR(2),
    Primary Key (student_id, course_id),
    Foreign key (student_id) REFERENCES student(student_id),
    Foreign Key (course_id) REFERENCES course(course_id)
@@ -287,21 +287,26 @@ CREATE TABLE ENROLLEMENT(
    students in the same course, so the many to many relationship shows. */
 INSERT INTO STUDENT (student_id, student_name, student_major) VALUES
 ('S100', 'Ana Torres', 'CIS'),
-('S200', 'Ben Shah', 'Business');
+('S200', 'Ben Shah', 'Business'),
+('S300', 'Chloe Nguyen', 'CIS');
 
 
 INSERT INTO COURSE (COURSE_ID, course_name, course_description, units) VALUES
 ('CIS4720', 'DATABASE MGT', 'Relational design and SQL', 3),
-('CIS200', 'INTRO TO PYTHON', 'Programming fundamentals in Python',3); ALTER
+('CIS2000', 'INTRO TO PYTHON', 'Programming fundamentals in Python',3); 
 
 
 INSERT INTO ENROLLEMENT (student_id, course_id, grade) values
-('S100', 'CIS4720', 100),
-('S100', 'CIS200', 80),
-('S200', 'CIS4720', 80);
+('S100', 'CIS4720', 'A'),
+('S100', 'CIS2000', 'B'),
+('S200', 'CIS4720', 'B'),
+('S300', 'CIS2000', 'A');
 
 /* Step 5  JOIN  (three tables: student, enrollment, course) */
 SELECT STUDENT.STUDENT_ID, STUDENT.STUDENT_NAME, STUDENT.STUDENT_MAJOR, COURSE.COURSE_ID, COURSE.COURSE_DESCRIPTION, COURSE.UNITS, ENROLLEMENT.GRADE
 FROM STUDENT 
 JOIN ENROLLEMENT on STUDENT.STUDENT_ID = ENROLLEMENT.STUDENT_ID
 JOIN COURSE ON ENROLlEMENT.COURSE_ID =course.COURSE_ID;
+
+
+drop database misc_db;
